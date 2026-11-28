@@ -1,0 +1,19 @@
+this is complete RAG system in which we are going to implement
+
+## problem statment 
+building an enterprice ready ai knowledge copilot that allows employees to ask natutral languge question about organization documentation and recive grounded
+contextual answeres the system combines document injestion and retrival augumentation generation (RAG) persistent conversation memory safty controls, human in the loop and obesrvability 
+
+org knowledge base is scattered across policies and handbooks , procedures, internal documentation, employee waste time serching answeres responces can be incosistant and ordinary chatbots may hallucinate lacks access to current documents or provides insufficiesnt for sensitive operations teans also needs visibility info 
+failure. responces latency and the steps taken by ai workflows 
+
+## Proposed system
+RAG system provides a single chat interface over apprived documentation files are uploaded to amazon s3 processrs into searcheble chunks embedded with amazon bedrock titan , and indexing in pinecone
+ a langgraph workfloes retrives relevant contxt uses amazon nova lite to compose as answeres and applis guardrails . postgresql stores chat history and application records
+ potesntially sensitive actions enter a human in the loop approvak queue. glassflows rius provides observibility for instructed operations
+
+
+## Use case
+
+/Users/psitech/Desktop/WhatsApp Image 2026-11-28 at 10.42.11.jpeg
+
