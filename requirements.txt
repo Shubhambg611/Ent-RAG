@@ -1,13 +1,24 @@
+# Web app
 fastapi==0.115.12
 uvicorn[standard]==0.34.2
 jinja2==3.1.6
+python-multipart==0.0.34          # file uploads (UploadFile / Form)
 pydantic-settings==2.8.1
-boto3==1.28.49
-psycopg[binary,pool]==3.2.13
+python-dotenv==1.0.0
+httpx==0.28.1
+
+# Azure OpenAI (embeddings + chat) and Azure Blob Storage
+openai==3.60.0
+azure-storage-blob==12.31.1
+
+# RAG workflow, vector store, database
+langgraph==1.2.24
+pinecone==10.3.0                  # NOT the old "pinecone-client" package
+psycopg[binary,pool]==3.2.13      # installs psycopg-pool too
+
+# Document parsing
 pypdf==3.8.0
 python-docx==1.1.2
-httpx==0.28.1
-langchain>=0.28.1
-pinecone-client==2.2.1
-python-dotenv==1.0.0
-glassflow>=1.0,<2.0
+
+# Rius (GlassFlow) tracing. The app still runs without it (tracing then only logs durations).
+glassflow-rius[openai]==1.6.0

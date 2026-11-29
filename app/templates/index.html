@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas · Enterprise Knowledge Copilot</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">A</span>
+      <div>
+        <h1>Atlas</h1>
+        <p>Enterprise knowledge copilot</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="chat">Chat</button>
+      <button role="tab" class="tab" data-tab="documents">Documents</button>
+      <button role="tab" class="tab" data-tab="approvals">Approvals <span id="approval-count" class="count" hidden></span></button>
+      <button role="tab" class="tab" data-tab="admin">Admin</button>
+    </nav>
+    <div class="meta">
+      <span class="pill" title="Chat model">{{ chat_model }}</span>
+      <span class="pill muted">{{ mode }}</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- CHAT -->
+    <section id="tab-chat" class="panel chat-panel">
+      <div class="chat-head">
+        <span id="conv-label" class="muted small">New conversation</span>
+        <button id="new-chat" class="btn ghost">New chat</button>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="empty" id="chat-empty">
+          <h2>Ask about your organization's documents</h2>
+          <p>Answers are grounded in uploaded documents you are allowed to see, with citations.</p>
+          <div class="suggestions">
+            <button class="chip suggestion">How many days of paid leave do I get?</button>
+            <button class="chip suggestion">What is the travel reimbursement policy?</button>
+            <button class="chip suggestion">Summarize the onboarding procedure</button>
+          </div>
+        </div>
+      </div>
+      <form id="chat-form" class="composer">
+        <textarea id="question" rows="1" placeholder="Ask a question…" maxlength="2000" required></textarea>
+        <button type="submit" class="btn primary" id="send">Send</button>
+      </form>
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section id="tab-documents" class="panel" hidden>
+      <form id="upload-form" class="card upload">
+        <div>
+          <h2>Upload a document</h2>
+          <p class="muted small">PDF, DOCX, TXT or MD · max 10 MB. It is stored in Azure Blob, then chunked and indexed in Pinecone.</p>
+        </div>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".pdf,.docx,.txt,.md" required>
+          <span id="file-label">Choose a file or drop it here</span>
+        </label>
+        <label class="field">
+          <span>Visible to groups <span class="muted">(comma-separated)</span></span>
+          <input id="groups" value="workspace">
+        </label>
+        <button class="btn primary" id="upload-btn">Upload</button>
+      </form>
+      <div class="card">
+        <div class="card-head">
+          <h2>Documents</h2>
+          <button class="btn ghost" id="refresh-docs">Refresh</button>
+        </div>
+        <table class="table">
+          <thead><tr><th>Title</th><th>Status</th><th class="num">Chunks</th><th class="num">Size</th><th>Groups</th><th>Uploaded</th><th></th></tr></thead>
+          <tbody id="doc-rows"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- APPROVALS -->
+    <section id="tab-approvals" class="panel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Approval queue</h2>
+            <p class="muted small">Requests that ask the assistant to take an action (delete, export, send…) wait here for a reviewer.</p>
+          </div>
+          <button class="btn ghost" id="refresh-approvals">Refresh</button>
+        </div>
+        <div id="approval-list" class="approval-list"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="tab-admin" class="panel" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <div class="card-head"><h2>Guardrail events</h2><button class="btn ghost" id="refresh-admin">Refresh</button></div>
+        <div id="guardrail-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

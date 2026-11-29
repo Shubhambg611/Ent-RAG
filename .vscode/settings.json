@@ -10,6 +10,7 @@
             "previewLimit": 50,
             "server": "dpg-dc5g136c6qcc738unja0-a.singapore-postgres.render.com",
             "port": 5432,
+            "askForPassword": true,
             "driver": "PostgreSQL",
             "name": "render ",
             "database": "rag_db3t",
